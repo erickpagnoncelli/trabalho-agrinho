@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia do Paraná • Futuro Elétrico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --neon-cyan: #00f5ff;
+            --neon-purple: #c026d3;
+            --neon-green: #22ff88;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0f2fe;
+            overflow-x: hidden;
+        }
+
+        .title-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,245,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        .neon-button:hover::before {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .neon-button:hover {
+            box-shadow: 0 0 30px var(--neon-cyan),
+                        0 0 60px var(--neon-purple);
+            transform: translateY(-4px);
+        }
+
+        .section {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .hero-image {
+            transition: transform 0.8s ease;
+        }
+        
+        .section:hover .hero-image {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-cyan-500/30">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-xl flex items-center justify-center text-2xl">⚡</div>
+                <div>
+                    <h1 class="title-font text-2xl font-bold tracking-tighter glow-text">ENERGIA PR</h1>
+                    <p class="text-xs text-cyan-300 -mt-1">MATRIZ ELÉTRICA DO PARANÁ</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm">
+                <a href="#" onclick="navigateTo(0)" class="hover:text-cyan-400 transition-colors nav-link">INÍCIO</a>
+                <a href="#" onclick="navigateTo(1)" class="hover:text-cyan-400 transition-colors nav-link">HIDRELÉTRICA</a>
+                <a href="#" onclick="navigateTo(2)" class="hover:text-cyan-400 transition-colors nav-link">EÓLICA</a>
+                <a href="#" onclick="navigateTo(3)" class="hover:text-cyan-400 transition-colors nav-link">SOLAR</a>
+                <a href="#" onclick="navigateTo(4)" class="hover:text-cyan-400 transition-colors nav-link">BIOMASSA</a>
+            </nav>
+            
+            <div class="flex items-center gap-2 text-xs">
+                <div class="px-3 py-1.5 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center gap-1 border border-emerald-500/30">
+                    <i class="fas fa-circle text-[10px] animate-pulse"></i>
+                    98% RENOVÁVEL
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pt-28">
+        <!-- Hero -->
+        <div id="section-0" class="section active min-h-[80vh] flex items-center">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/5 rounded-3xl text-sm mb-6">
+                        <span class="text-amber-400">PARANÁ</span>
+                        <span class="text-cyan-400">•</span>
+                        <span class="text-white">LÍDER EM ENERGIA LIMPA</span>
+                    </div>
+                    
+                    <h1 class="title-font text-7xl leading-none font-bold tracking-tighter mb-6">
+                    O FUTURO<br>DA ENERGIA<br><span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">ESTÁ AQUI</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-300 max-w-lg mb-10">
+                        Conheça a matriz energética do Paraná: da gigante Itaipu às novas fronteiras da energia solar e eólica.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="navigateTo(1)" 
+                                class="neon-button px-8 py-4 bg-transparent border-2 border-cyan-400 text-cyan-400 font-medium rounded-2xl flex items-center gap-3 group">
+                            <span>EXPLORAR HIDRELÉTRICA</span>
+                            <i class="fas fa-arrow-right group-active:rotate-45 transition"></i>
+                        </button>
+                        
+                        <button onclick="navigateTo(2)" 
+                                class="neon-button px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 rounded-2xl flex items-center gap-3">
+                            VER TODAS AS FONTES
+                        </button>
+                    </div>
+                    
+                    <div class="mt-16 grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-bold text-cyan-400">15.5 GW</div>
+                            <div class="text-xs text-slate-400">CAPACIDADE HIDRO</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-purple-400">CRESCENDO</div>
+                            <div class="text-xs text-slate-400">EÓLICA + SOLAR</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-400">98%</div>
+                            <div class="text-xs text-slate-400">MATRIZ RENOVÁVEL</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-[4rem] blur-3xl"></div>
+                    <div class="card rounded-3xl p-8 relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/19774988/pexels-photo-19774988.jpeg" 
+                             alt="Usina de Itaipu" 
+                             class="hero-image rounded-2xl w-full aspect-video object-cover mb-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-emerald-400 text-sm flex items-center gap-2">
+                                    <i class="fas fa-bolt"></i> ITAIPU BINACIONAL
+                                </div>
+                                <div class="text-3xl title-font font-bold">14 GW</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs uppercase tracking-widest">Maior usina do mundo em produção anual</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidrelétrica -->
+        <div id="section-1" class="section hidden pt-20">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-cyan-400 text-sm font-medium tracking-widest">FONTE PRINCIPAL</span>
+                    <h2 class="title-font text-5xl font-bold">Hidrelétrica</h2>
+                </div>
+                <button onclick="navigateTo(0)" class="text-slate-400 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> VOLTAR
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-7 card rounded-3xl p-10">
+                    <h3 class="text-3xl mb-6">Itaipu: o gigante paranaense</h3>
+                    <p class="text-lg leading-relaxed text-slate-300">
+                        Localizada em Foz do Iguaçu, Itaipu é uma das maiores hidrelétricas do mundo. Com 14.000 MW de potência instalada, ela é responsável por grande parte da energia consumida no Sul e Sudeste do Brasil.
+                    </p>
+                    <div class="mt-8 grid grid-cols-2 gap-8">
+                        <div class="bg-black/40 rounded-2xl p-6">
+                            <div class="text-cyan-400 text-sm">Produção histórica</div>
+                            <div class="text-5xl font-bold title-font mt-2">+2.9 bilhões MWh</div>
+                        </div>
+                        <div class="bg-black/40 rounded-2xl p-6">
+                            <div class="text-cyan-400 text-sm">Participação no PR</div>
+                            <div class="text-5xl font-bold title-font mt-2">~70%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5">
+                    <div class="card rounded-3xl overflow-hidden">
+                        <img src="https://images.pexels.com/photos/19774988/pexels-photo-19774988.jpeg" 
+                             alt="Usina Hidrelétrica de Itaipu" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eólica -->
+        <div id="section-2" class="section hidden pt-20">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-purple-400 text-sm font-medium tracking-widest">EM EXPANSÃO</span>
+                    <h2 class="title-font text-5xl font-bold">Energia Eólica</h2>
+                </div>
+                <button onclick="navigateTo(0)" class="text-slate-400 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> VOLTAR
+                </button>
+            </div>
+            <div class="card rounded-3xl p-12">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <h3 class="text-3xl mb-6">Complexo Eólico no Paraná</h3>
+                        <p class="text-slate-300">O Paraná vem expandindo a geração eólica, com parques como o de Palmas e outras iniciativas no interior do estado.</p>
+                        <div class="mt-10 flex gap-6">
+                            <div>
+                                <div class="text-4xl font-bold">+ de 100 MW</div>
+                                <div class="text-xs text-purple-400">em operação e desenvolvimento</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7" 
+                             alt="Parque Eólico com cataventos" 
+                             class="rounded-3xl w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solar -->
+        <div id="section-3" class="section hidden pt-20">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-amber-400 text-sm font-medium tracking-widest">CRESCIMENTO RÁPIDO</span>
+                    <h2 class="title-font text-5xl font-bold">Energia Solar</h2>
+                </div>
+                <button onclick="navigateTo(0)" class="text-slate-400 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> VOLTAR
+                </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-10 rounded-3xl overflow-hidden">
+                    <img src="https://images.pexels.com/photos/459768/pexels-photo-459768.jpeg" 
+                         alt="Fazenda Solar" 
+                         class="w-full h-64 object-cover rounded-2xl mb-6">
+                    <h3 class="text-3xl mb-4">Geração Distribuída e Fazendas Solares</h3>
+                    <p class="text-slate-300">O Paraná lidera o ranking nacional em geração distribuída de energia solar. Milhares de residências, empresas e fazendas geram sua própria energia.</p>
+                </div>
+                <div class="card p-10 rounded-3xl bg-gradient-to-br from-amber-900/30 to-transparent">
+                    <div class="text-amber-400 text-xl font-medium">Potencial enorme</div>
+                    <div class="mt-8 text-6xl title-font font-bold">+100 mil sistemas</div>
+                    <div class="text-slate-400">instalados no estado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biomassa -->
+        <div id="section-4" class="section hidden pt-20">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-emerald-400 text-sm font-medium tracking-widest">RENOVÁVEL E LOCAL</span>
+                    <h2 class="title-font text-5xl font-bold">Biomassa</h2>
+                </div>
+                <button onclick="navigateTo(0)" class="text-slate-400 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> VOLTAR
+                </button>
+            </div>
+            <div class="card p-12 rounded-3xl">
+                <div class="flex flex-col md:flex-row gap-10">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1586528116312-0d0e3e8e3a3f" 
+                             alt="Biomassa de cana-de-açúcar" 
+                             class="rounded-3xl w-full h-96 object-cover">
+                    </div>
+                    <div class="md:w-1/2">
+                        <p class="text-lg">A biomassa, principalmente a partir de bagaço de cana-de-açúcar e resíduos agrícolas, complementa a matriz energética paranaense de forma sustentável.</p>
+                        <div class="mt-8 bg-black/40 rounded-2xl p-6">
+                            <div class="text-emerald-400 font-medium">Vantagens da Biomassa</div>
+                            <ul class="mt-4 space-y-3 text-sm">
+                                <li class="flex items-center gap-3"><span class="text-emerald-400">✔</span> Uso de resíduos agrícolas</li>
+                                <li class="flex items-center gap-3"><span class="text-emerald-400">✔</span> Geração contínua (base load)</li>
+                                <li class="flex items-center gap-3"><span class="text-emerald-400">✔</span> Fomento à economia local</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Navigation -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-xl border border-white/10 rounded-3xl px-6 py-3 flex gap-2 shadow-2xl">
+        <button onclick="navigateTo(0)" class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-white/10 transition nav-dot" title="Início">🏠</button>
+        <button onclick="navigateTo(1)" class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-cyan-500/20 transition nav-dot" title="Hidrelétrica">💧</button>
+        <button onclick="navigateTo(2)" class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-purple-500/20 transition nav-dot" title="Eólica">🌬️</button>
+        <button onclick="navigateTo(3)" class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-amber-500/20 transition nav-dot" title="Solar">☀️</button>
+        <button onclick="navigateTo(4)" class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-emerald-500/20 transition nav-dot" title="Biomassa">🌱</button>
+    </div>
+
+    <script>
+        function navigateTo(section) {
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.add('hidden');
+                s.classList.remove('active');
+            });
+            
+            const target = document.getElementById(`section-${section}`);
+            if (target) {
+                target.classList.remove('hidden');
+                setTimeout(() => {
+                    target.classList.add('active');
+                }, 50);
+            }
+            
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                let current = Array.from(document.querySelectorAll('.section:not(.hidden)')).findIndex(s => s.classList.contains('active'));
+                navigateTo((current + 1) % 5);
+            }
+            if (e.key === 'ArrowLeft') {
+                let current = Array.from(document.querySelectorAll('.section:not(.hidden)')).findIndex(s => s.classList.contains('active'));
+                navigateTo(current === 0 ? 4 : current - 1);
+            }
+        });
+
+        // Auto glow effect
+        setTimeout(() => {
+            document.querySelectorAll('.neon-button').forEach((btn, i) => {
+                setTimeout(() => {
+                    btn.style.boxShadow = '0 0 25px #67e8f9';
+                    setTimeout(() => btn.style.boxShadow = '', 800);
+                }, i * 200);
+            });
+        }, 1200);
+    </script>
+</body>
+</html>
